@@ -1,0 +1,12 @@
+{
+  "name": "agentic-loop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Project management app — Task Master CLI via local devDependency",
+  "scripts": {
+    "tm": "task-master"
+  },
+  "devDependencies": {
+    "task-master-ai": "^0.43.1"
+  }
+}

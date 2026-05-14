@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "generatedAt": "2026-05-14T12:00:00.000Z",
+    "tasksAnalyzed": 10,
+    "totalTasks": 10,
+    "analysisCount": 10,
+    "thresholdScore": 5,
+    "projectName": "AgenticLoop",
+    "usedResearch": false
+  },
+  "complexityAnalysis": [
+    {
+      "taskId": 9,
+      "taskTitle": "Next.js UI: projects, task boards/lists, assignment, status, and time entry",
+      "complexityScore": 9,
+      "recommendedSubtasks": 7,
+      "reasoning": "Largest UX surface: multiple flows, member pickers, status and time forms, loading/error states, and alignment with all APIs. Highest integration and state-management risk.",
+      "expansionPrompt": "Break down into concrete pages/components: project list/detail, task list, create/edit task, assignee picker, status controls (assignee-only), time entry list/form, and shared API client/error handling.",
+      "expansionCommand": "task-master expand --id=9 --num=7 --prompt=\"Break down into concrete pages/components: project list/detail, task list, create/edit task, assignee picker, status controls (assignee-only), time entry list/form, and shared API client/error handling.\""
+    },
+    {
+      "taskId": 7,
+      "taskTitle": "Tasks API: CRUD, assign to project members, and status updates by assignee",
+      "complexityScore": 8,
+      "recommendedSubtasks": 6,
+      "reasoning": "Combines CRUD, membership validation for assignee, status transition rules, and strict project scoping on every path.",
+      "expansionPrompt": "Separate: task CRUD routes, assignment validation against project members, status update authorization for assignee, and shared project-access guard middleware.",
+      "expansionCommand": "task-master expand --id=7 --num=6 --prompt=\"Separate: task CRUD routes, assignment validation against project members, status update authorization for assignee, and shared project-access guard middleware.\""
+    },
+    {
+      "taskId": 3,
+      "taskTitle": "Implement user registration, login, and auth middleware on Express",
+      "complexityScore": 8,
+      "recommendedSubtasks": 6,
+      "reasoning": "Security-sensitive: password hashing, token/session strategy, auth middleware, consistent errors, and foundations for all protected routes.",
+      "expansionPrompt": "Split into: registration + validation, login/issue credential, password hashing config, auth middleware, current-user endpoint, and error response shape for auth failures.",
+      "expansionCommand": "task-master expand --id=3 --num=6 --prompt=\"Split into: registration + validation, login/issue credential, password hashing config, auth middleware, current-user endpoint, and error response shape for auth failures.\""
+    },
+    {
+      "taskId": 2,
+      "taskTitle": "Define core Mongoose models (User, Project, Membership, Task, TimeEntry)",
+      "complexityScore": 7,
+      "recommendedSubtasks": 5,
+      "reasoning": "Multiple linked schemas, refs, indexes, and implicit rules (e.g. assignee-in-project) that future layers depend on.",
+      "expansionPrompt": "One subtask per schema (User, Project, Membership, Task, TimeEntry) plus one for cross-cutting indexes and validation notes.",
+      "expansionCommand": "task-master expand --id=2 --num=5 --prompt=\"One subtask per schema (User, Project, Membership, Task, TimeEntry) plus one for cross-cutting indexes and validation notes.\""
+    },
+    {
+      "taskId": 6,
+      "taskTitle": "Project members API: add or invite users to a project",
+      "complexityScore": 7,
+      "recommendedSubtasks": 5,
+      "reasoning": "Permission checks, lookup by email/ID, duplicate membership, and optional invite state add branching complexity.",
+      "expansionPrompt": "Cover: permission model for who can add members, resolve user by identifier, create membership, handle duplicates, and optional pending-invite flow if needed.",
+      "expansionCommand": "task-master expand --id=6 --num=5 --prompt=\"Cover: permission model for who can add members, resolve user by identifier, create membership, handle duplicates, and optional pending-invite flow if needed.\""
+    },
+    {
+      "taskId": 1,
+      "taskTitle": "Bootstrap Next.js frontend and Express API with MongoDB",
+      "complexityScore": 6,
+      "recommendedSubtasks": 4,
+      "reasoning": "Standard but touches three runtimes (Next, Express, Mongo) and wiring (proxy/env, health check, scripts).",
+      "expansionPrompt": "Split: repo layout, Express app skeleton + health route, Mongoose connection lifecycle, Next.js app base, and dev scripts/proxy between apps.",
+      "expansionCommand": "task-master expand --id=1 --num=4 --prompt=\"Split: repo layout, Express app skeleton + health route, Mongoose connection lifecycle, Next.js app base, and dev scripts/proxy between apps.\""
+    },
+    {
+      "taskId": 4,
+      "taskTitle": "Auth screens and session handling in Next.js",
+      "complexityScore": 6,
+      "recommendedSubtasks": 4,
+      "reasoning": "Well-trodden patterns but requires careful cookie/storage choice and route protection.",
+      "expansionPrompt": "Include: signup/login pages, client API wrapper for auth, session persistence strategy, protected layout or middleware, and redirect behavior.",
+      "expansionCommand": "task-master expand --id=4 --num=4 --prompt=\"Include: signup/login pages, client API wrapper for auth, session persistence strategy, protected layout or middleware, and redirect behavior.\""
+    },
+    {
+      "taskId": 5,
+      "taskTitle": "Projects API: create, list, and detail for current user",
+      "complexityScore": 6,
+      "recommendedSubtasks": 4,
+      "reasoning": "Straightforward CRUD with authorization and membership on read paths.",
+      "expansionPrompt": "Split: create project + initial membership, list my projects, get project detail with access check, and error handling for 403/404.",
+      "expansionCommand": "task-master expand --id=5 --num=4 --prompt=\"Split: create project + initial membership, list my projects, get project detail with access check, and error handling for 403/404.\""
+    },
+    {
+      "taskId": 8,
+      "taskTitle": "Time logging API for assignees on tasks",
+      "complexityScore": 5,
+      "recommendedSubtasks": 3,
+      "reasoning": "Focused feature: create/list entries with assignee checks and validation.",
+      "expansionPrompt": "Cover: create time entry (duration or interval), list entries per task, assignee-only authorization, and input validation.",
+      "expansionCommand": "task-master expand --id=8 --num=3 --prompt=\"Cover: create time entry (duration or interval), list entries per task, assignee-only authorization, and input validation.\""
+    },
+    {
+      "taskId": 10,
+      "taskTitle": "Hardening: validation, errors, and deployment notes",
+      "complexityScore": 5,
+      "recommendedSubtasks": 3,
+      "reasoning": "Cross-cutting polish; scope is limited if APIs already exist.",
+      "expansionPrompt": "Split: centralized validation, API error format + codes, CORS/security headers, env documentation, and minimal deploy checklist.",
+      "expansionCommand": "task-master expand --id=10 --num=3 --prompt=\"Split: centralized validation, API error format + codes, CORS/security headers, env documentation, and minimal deploy checklist.\""
+    }
+  ]
+}

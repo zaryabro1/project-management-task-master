@@ -1,0 +1,121 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Bootstrap Next.js frontend and Express API with MongoDB",
+        "description": "Lay down the repo structure: Next.js app, Express server in JavaScript, shared env config, and MongoDB connection via Mongoose.",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "high",
+        "complexityScore": 6,
+        "details": "Use Next.js for the UI and a separate Express app (or monorepo packages) for the REST API. Wire Mongoose to MongoDB with connection handling, graceful shutdown, and basic health check route. Decide how Next.js talks to Express (proxy, rewrites, or direct base URL). Document dev scripts to run both apps.",
+        "testStrategy": "Verify both apps start in dev, health endpoint returns OK, MongoDB connection succeeds with a valid URI, and failures are logged clearly when the DB is unreachable."
+      },
+      {
+        "id": 2,
+        "title": "Define core Mongoose models (User, Project, Membership, Task, TimeEntry)",
+        "description": "Model users, projects, membership/roles, tasks with assignee and status, and time logs scoped to tasks and users.",
+        "status": "pending",
+        "dependencies": [1],
+        "priority": "high",
+        "complexityScore": 7,
+        "details": "Implement schemas and indexes for: User (credentials/profile as needed); Project (owner/creator reference); Membership joining User and Project with role or permission flags; Task (project reference, title, description, status enum, assignee User ref, audit fields); TimeEntry or embedded logs (user, task, minutes, note, optional span). Enforce ObjectId refs and consider validators and timestamps.",
+        "testStrategy": "Create fixtures that round-trip save/load for each model; confirm referential intent (assignee in same project) can be enforced at service layer if not in schema."
+      },
+      {
+        "id": 3,
+        "title": "Implement user registration, login, and auth middleware on Express",
+        "description": "Endpoints and middleware for sign-up/sign-in and protected routes using the chosen session or token strategy.",
+        "status": "pending",
+        "dependencies": [2],
+        "priority": "high",
+        "complexityScore": 8,
+        "details": "Implement secure password handling (hashing), login response with token/session per PRD, and reusable middleware that attaches the current user to the request. Return consistent error shapes for unauthorized access. Expose who-am-I or equivalents for the Next.js client.",
+        "testStrategy": "Exercise register and login with valid/invalid inputs; confirm protected routes reject unauthenticated callers and accept valid tokens/sessions."
+      },
+      {
+        "id": 4,
+        "title": "Auth screens and session handling in Next.js",
+        "description": "Sign-up and sign-in flows, storing credentials/tokens per chosen approach, and gating protected pages.",
+        "status": "pending",
+        "dependencies": [3],
+        "priority": "high",
+        "complexityScore": 6,
+        "details": "Build forms with validation UX, call Express auth endpoints, persist session (HTTP-only cookies if cookies, or secure client storage if JWT in header). Add layout protection for authenticated routes and redirects for guests.",
+        "testStrategy": "Manual or automated checks: happy path login; invalid credentials; refresh behavior; protected route redirects."
+      },
+      {
+        "id": 5,
+        "title": "Projects API: create, list, and detail for current user",
+        "description": "REST endpoints for project lifecycle visible only to members as appropriate.",
+        "status": "pending",
+        "dependencies": [3],
+        "priority": "high",
+        "complexityScore": 6,
+        "details": "Allow authenticated users to create projects, list projects they belong to (including ones they created), and fetch project details. Creator becomes owner/admin membership. Implement authorization checks before returning data.",
+        "testStrategy": "Verify a user only sees authorized projects; creator gains membership; invalid IDs return 404/403 appropriately."
+      },
+      {
+        "id": 6,
+        "title": "Project members API: add or invite users to a project",
+        "description": "Invite/add flows so collaborators can join projects with appropriate permissions.",
+        "status": "pending",
+        "dependencies": [5],
+        "priority": "medium",
+        "complexityScore": 7,
+        "details": "Support adding users by identifier (email or user ID depending on product decision). Restrict who can add members (e.g. owner/admin). Update Membership records; optionally model pending invites if not direct add.",
+        "testStrategy": "Only permitted roles can add members; duplicate membership handled; non-members cannot manage memberships."
+      },
+      {
+        "id": 7,
+        "title": "Tasks API: CRUD, assign to project members, and status updates by assignee",
+        "description": "Task operations under a project including assignment and status transitions.",
+        "status": "pending",
+        "dependencies": [6],
+        "priority": "high",
+        "complexityScore": 8,
+        "details": "Endpoints to create/list/update tasks within a project. Assignment must target users who are project members. Only assignees (or roles you define) may change task status. Enforce project scoping on every operation.",
+        "testStrategy": "Members can create tasks; assignee can change status; non-assignee cannot change status (unless rule says otherwise); cross-project access blocked."
+      },
+      {
+        "id": 8,
+        "title": "Time logging API for assignees on tasks",
+        "description": "Allow assignees to record time against tasks (duration or interval per PRD).",
+        "status": "pending",
+        "dependencies": [7],
+        "priority": "medium",
+        "complexityScore": 5,
+        "details": "POST (and optional GET list) endpoints for time entries tied to task and user. Restrict logging to assignee—or document if others may log. Store minutes or start/end consistently; support listing entries per task for reporting.",
+        "testStrategy": "Assignee can create logs; non-assignee denied; entries appear on task summary; invalid amounts rejected."
+      },
+      {
+        "id": 9,
+        "title": "Next.js UI: projects, task boards/lists, assignment, status, and time entry",
+        "description": "Screens to manage projects, tasks, assignments, statuses, and time logs aligned with the API.",
+        "status": "pending",
+        "dependencies": [4, 8],
+        "priority": "high",
+        "complexityScore": 9,
+        "details": "Build project list/detail, task creation and list, assignee picker from project members, status controls for assignee, and time log form. Handle loading, errors, and optimistic or refetch patterns. Match Next.js App Router conventions as applicable.",
+        "testStrategy": "Critical flows work end-to-end against the API: create project, add member, create task, assign, change status, log time."
+      },
+      {
+        "id": 10,
+        "title": "Hardening: validation, errors, and deployment notes",
+        "description": "Input validation, consistent API errors, CORS/security basics, and short deploy runbook.",
+        "status": "pending",
+        "dependencies": [9],
+        "priority": "medium",
+        "complexityScore": 5,
+        "details": "Centralize validation (e.g. express-validator or zod if introduced). Standardize error responses. Configure CORS between Next.js and Express for production. Sketch environment variables and hosting split (e.g. API + frontend URLs). Avoid logging secrets.",
+        "testStrategy": "Spot-check invalid payloads return 400 with clear messages; production-like CORS allows intended origins only."
+      }
+    ],
+    "metadata": {
+      "created": "2026-05-14T10:30:00.000Z",
+      "updated": "2026-05-14T12:00:00.000Z",
+      "description": "AgenticLoop project-management app — complexity scores and report in .taskmaster/reports/ (re-run task-master analyze-complexity for AI-driven scores)."
+    }
+  }
+}
